@@ -4094,3 +4094,139 @@ body {
   color: var(--plum-950);
   font-size: 0.8rem;
 }
+
+/* ═════════════════════════════════════════════════════════════════
+   CRÉDITO BERIZ (2026-12-09): "site por" + símbolo + logo escrita,
+   mesma altura, minimalista, em branco suave sobre o fundo escuro
+   ═════════════════════════════════════════════════════════════════ */
+.ft-credit {
+  --h: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(247, 240, 250, 0.5);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  line-height: var(--h);
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.2s ease;
+  opacity: 0.75;
+}
+.ft-credit:hover,
+.ft-credit:focus-visible {
+  opacity: 1;
+}
+.ft-credit img {
+  display: block;
+  height: var(--h);
+  width: auto;
+  filter: brightness(0) invert(1);
+}
+.ft-credit span {
+  white-space: nowrap;
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   ACABAMENTO PREMIUM (2026-12-09): só refinamento visual.
+   Nenhum bloco de confiança foi removido ou mudou de lugar.
+   ═════════════════════════════════════════════════════════════════ */
+
+/* tipografia: quebras de linha equilibradas, números alinhados */
+h1,
+h2,
+h3,
+.h2 {
+  text-wrap: balance;
+}
+p,
+li {
+  text-wrap: pretty;
+}
+[data-price-now],
+[data-price-from],
+[data-savings],
+[data-countdown],
+.cd-boxes b {
+  font-variant-numeric: tabular-nums;
+}
+
+/* "sobretítulos" editoriais: fio fino de luz dos lados */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 22px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor);
+  opacity: 0.7;
+}
+.eyebrow.center {
+  justify-content: center;
+}
+.eyebrow.center::after {
+  content: '';
+  flex: none;
+  width: 22px;
+  height: 1px;
+  background: linear-gradient(90deg, currentColor, transparent);
+  opacity: 0.7;
+}
+
+/* cartões das seções claras: borda perolada + sombra em camadas */
+.sec.light .card,
+.sec.light .pain li,
+.sec.light .steps li,
+.faq details {
+  border-color: rgba(109, 53, 162, 0.12);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85)) padding-box,
+    linear-gradient(160deg, rgba(212, 165, 242, 0.55), rgba(255, 255, 255, 0.4) 45%, rgba(212, 165, 242, 0.35)) border-box;
+  border: 1px solid transparent;
+  box-shadow:
+    0 1px 2px rgba(27, 8, 32, 0.04),
+    0 12px 32px -18px rgba(76, 29, 110, 0.28);
+}
+.faq details[open] {
+  box-shadow:
+    0 1px 2px rgba(27, 8, 32, 0.04),
+    0 18px 40px -20px rgba(76, 29, 110, 0.38);
+}
+@media (hover: hover) {
+  .sec.light .card,
+  .faq details {
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .sec.light .card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 1px 2px rgba(27, 8, 32, 0.05),
+      0 22px 44px -22px rgba(76, 29, 110, 0.42);
+  }
+}
+
+/* transição suave entre seção escura e clara (sem corte seco) */
+.sec.light {
+  position: relative;
+}
+.sec.light::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 165, 242, 0.7), transparent);
+  pointer-events: none;
+}
+
+/* rodapé: respiro e linha de luz acima do crédito */
+.ft-bottom {
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent, rgba(212, 165, 242, 0.25), transparent) 1;
+  padding-top: 18px;
+}

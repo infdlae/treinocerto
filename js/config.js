@@ -86,7 +86,7 @@ window.TC_CONFIG = {
     siteOwner: 'Beriz Digital',
     email: 'beriztec@gmail.com',
     /* Logo da Beriz Digital: salve o arquivo em assets/beriz-logo.png (vazio ou ausente = mostra o nome em texto). */
-    ownerLogo: 'assets/beriz-logo.png',
+    ownerLogo: '', // 2026-12-09: o rodapé agora usa o crédito "site por" + logo da Beriz direto no HTML (assets/beriz-simbolo.png + beriz-wordmark.png)
     document: '', // CNPJ/CPF (opcional — vazio não aparece)
     responsible: '', // Responsável técnico — Nome, CREF (opcional)
   },
