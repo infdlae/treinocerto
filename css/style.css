@@ -3920,3 +3920,106 @@ body {
     transform: none;
   }
 }
+
+/* ═════════════════════════════════════════════════════════════════
+   CARD DO 1º SCROLL (2026-12-09): contagem + árvore menores,
+   preço em destaque e mini-lista do que está incluso
+   ═════════════════════════════════════════════════════════════════ */
+.xmas-cd-sm {
+  gap: 8px;
+  padding-bottom: 10px;
+}
+.xmas-cd-sm .xmas-tree {
+  width: 30px;
+}
+.xmas-cd-sm .xmas-cd-body {
+  gap: 4px;
+}
+.xmas-cd-sm .xmas-cd-title {
+  font-size: 0.62rem;
+}
+.xmas-cd-sm .cd-boxes {
+  gap: 4px;
+}
+.xmas-cd-sm .cd-boxes span {
+  min-width: 38px;
+  padding: 3px 3px 2px;
+  border-radius: 7px;
+}
+.xmas-cd-sm .cd-boxes b {
+  font-size: 0.92rem;
+}
+.xmas-cd-sm .cd-boxes small {
+  margin-top: 1px;
+  font-size: 0.5rem;
+}
+
+/* preço: o protagonista do card */
+.hb-price {
+  flex-direction: column;
+  gap: 2px;
+}
+.hb-price-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.hb-now {
+  font-size: clamp(3rem, 15vw, 3.9rem);
+  line-height: 1;
+  background: linear-gradient(180deg, #ffffff 30%, #e4c6f8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 22px rgba(212, 165, 242, 0.45));
+}
+.hb-once {
+  color: var(--muted-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* mini-lista do que está incluso (2 x 2) */
+.hb-incl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.hb-incl li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(212, 165, 242, 0.08);
+  border: 1px solid rgba(212, 165, 242, 0.2);
+  text-align: left;
+}
+.hb-incl svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: var(--lilac);
+}
+.hb-incl b {
+  font-size: 0.74rem;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--white);
+}
+.hb-incl li:first-child {
+  background: rgba(245, 196, 81, 0.1);
+  border-color: rgba(245, 196, 81, 0.4);
+}
+.hb-incl li:first-child svg {
+  fill: var(--xmas-gold);
+}
+@media (max-width: 400px) {
+  .xmas-cd-sm .cd-boxes span {
+    min-width: 0;
+  }
+}
