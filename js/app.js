@@ -182,7 +182,7 @@
     document.body.style.overflow = 'hidden';
     // já girou antes (nesta máquina)? mostra direto o presente; senão, a roleta
     if (store.get('tc-vsl-spun') === '1') showResult(false);
-    var first = $('[data-step]:not([hidden]) [data-spin], [data-step]:not([hidden]) [data-copy]', modal);
+    var first = $('[data-step]:not([hidden]) [data-spin], [data-step]:not([hidden]) [data-copy], [data-step]:not([hidden]) [data-apply]', modal);
     if (first) first.focus();
   }
 
@@ -230,7 +230,7 @@
     var a = $('[data-step="spin"]', modal), b = $('[data-step="result"]', modal);
     if (a) a.hidden = true;
     if (b) b.hidden = false;
-    if (focus) { var c = $('[data-copy]', modal); if (c) c.focus(); }
+    if (focus) { var c = $('[data-copy]', modal) || $('[data-apply]', modal); if (c) c.focus(); }
   }
   function spin() {
     if (spun || !wheel) return;
@@ -343,7 +343,7 @@
       '<div class="reel-bars" aria-hidden="true">' + list.map(function () { return '<i><b></b></i>'; }).join('') + '</div>' +
       '<div class="reel-head"><img src="assets/logo-192.png" alt="" width="30" height="30"><span><b>Treino Certo</b><small class="reel-title"></small></span>' +
       '<svg class="reel-verified" viewBox="0 0 24 24" aria-label="Equipe Treino Certo" role="img"><path d="M12 1.5l2.6 2 3.2-.3 1 3.1 2.8 1.6-.8 3.1 1.3 3-2.6 1.9-.4 3.2-3.2.5-2 2.6-3-1.3-3 1.3-2-2.6-3.2-.5-.4-3.2L.6 14l1.3-3-.8-3.1 2.8-1.6 1-3.1 3.2.3z" fill="#D4A5F2"/><path d="M7.5 12.3l3 3 6-6.2" fill="none" stroke="#1B0820" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
-      '<video class="reel-video" playsinline webkit-playsinline preload="metadata" muted></video>' +
+      '<video class="reel-video" playsinline webkit-playsinline preload="none" muted></video>' +
       '<button type="button" class="reel-tap" aria-label="Pausar ou continuar"></button>' +
       '<button type="button" class="reel-sound"><span class="reel-sound-ico" aria-hidden="true"></span>Toque para ouvir com som</button>' +
       '<button type="button" class="reel-play" aria-label="Assistir ao vídeo"><span aria-hidden="true"></span></button>' +

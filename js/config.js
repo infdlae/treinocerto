@@ -20,21 +20,21 @@ window.TC_CONFIG = {
      A COMPRA (Purchase) é enviada pela Kiwify: cadastre o MESMO ID em Kiwify → Produto → Configurações → Pixel. */
   metaPixel: {
     id: '',
-    value: 9.99,
+    value: 9.9,
     currency: 'BRL',
   },
 
   price: {
     /* Preço "de" — precisa ter sido praticado de verdade (Código de Defesa do Consumidor). */
     from: 'R$ 249,90',
-    /* Preço com o cupom (Black Friday 2026-11-27 e Natal 2026-12: R$ 9,99; antes era R$ 29,90). Precisa bater com o valor final na Kiwify. */
-    now: 'R$ 9,99',
+    /* Preço com o cupom (Black Friday 2026-11-27: R$ 9,99; Natal 2026-12: R$ 9,90; antes era R$ 29,90). Precisa bater com o valor final na Kiwify. */
+    now: 'R$ 9,90', // 2026-12-09: era 9,99; o checkout da Kiwify cobra R$ 9,90 (conferido no navegador).
     /* Linha abaixo do preço (deixe vazio para esconder). */
     note: 'pagamento único · acesso imediato',
   },
 
   coupon: {
-    code: 'NATAL96', // 2026-12-09: era CERTO29. Precisa existir na Kiwify com o desconto que leva a R$ 9,99.
+    code: 'NATAL96', // 2026-12-09: era CERTO29. Em 2026-12-09 o produto na Kiwify JÁ custava R$ 9,90 sem cupom; a página não pede mais para digitar código.
     /* Nome do parâmetro do cupom na URL do checkout (Hotmart: "offDiscount", Kiwify: "coupon", Eduzz: "cupom"). */
     urlParam: 'coupon', // Kiwify
 
